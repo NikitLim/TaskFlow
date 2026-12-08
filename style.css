@@ -181,8 +181,11 @@ body{
     height: 40px;
     border-radius: 15px;
     border: 1px solid #ccc;
-    padding-left: 20px;
+    padding-left: 50px;
     margin-left: 50px;
+    background-image: url('../assets/search (1).svg');
+    background-repeat: no-repeat;
+    background-position: 12px center;
 }
 
 .add-task-button{
@@ -198,6 +201,7 @@ body{
     justify-content: center;
     gap: 10px;
     padding: 0 5px;
+    
 }
 
 .plus-icon{
@@ -224,5 +228,93 @@ body{
 
 .settings-button:hover{
     background-color: #d3e3fe;
+    cursor: pointer;
+}
+
+.card-container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fafcfe;
+    border-radius: 20px;
+    border: 1px solid #e6e6e7;
+    width: 33%;
+    height: 100%;
+    margin-top: 40px;
+    
+}
+
+.card-header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    font-weight: bold;
+    background-color: #dfecfc;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.counter-task{
+    background-color: #d2e3fc;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #e8f7ff;
+    margin-left: 270px;
+}
+
+.task-card{
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e6e6e7;
+    width: 85%;
+    margin-left: 20px;
+}
+
+.priority{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: rgb(183, 10, 10);
+    margin-top: 10px;
+}
+
+.task-footer{
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    margin-top: 10px;
+    margin-left: 200px;
+}
+
+.add-task-button-card{
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    width: 92%;
+    background-color: #eaf0f7;
+    border-radius: 20px;
+    height: 50px;
+    border: 1px solid #e6e6e7;
+    justify-content: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #717d8d;
+}
+
+.add-task-button-card:hover{
+    background-color: #d3e3fe;
+    color: #1a73e8;
     cursor: pointer;
 }
