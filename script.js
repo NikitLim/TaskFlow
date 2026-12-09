@@ -1,3 +1,4 @@
+let idCounter = 5;
 const tasks = [
     {
         id: 1,
@@ -33,41 +34,54 @@ const todo = [];
 const inProgress = [];
 const done = [];
 
-function renderTasks() {
+function renderTasks(tasksToRender = tasks) {
     const containerTaskTodo = document.getElementById("todo-card-container");
     const containerTaskInProgress = document.getElementById("in-progress-card-container");
     const containerTaskDone = document.getElementById("done-card-container");
 
-    tasks.forEach(task => {
+    containerTaskTodo.textContent = "";
+    containerTaskInProgress.textContent = "";
+    containerTaskDone.textContent = "";
+    todo.length = 0;
+    inProgress.length = 0;
+    done.length = 0;
+
+    tasksToRender.forEach(task => {
         let mainContainer;
         if (task.status === "todo") {
             mainContainer = containerTaskTodo;
             todo.push(task);
-            const counterTodo = document.querySelector(".todo-text p");
-            counterTodo.textContent = todo.length;
         }
         if (task.status === "in-progress") {
             mainContainer = containerTaskInProgress;
             inProgress.push(task);
-            const counterInProgress = document.querySelector(".in-progress-text p");
-            counterInProgress.textContent = inProgress.length;
         }
         if (task.status === "done") {
             mainContainer = containerTaskDone;
             done.push(task);
-            const counterDone = document.querySelector(".done-text p");
-            counterDone.textContent = done.length;
         }
 
-        const progressText = document.getElementById("progress-text");
-        progressText.textContent = `${done.length} из ${todo.length + inProgress.length + done.length}`;
-        const progressBarFill = document.querySelector(".progress-bar-fill");
-        const totalTasks = todo.length + inProgress.length + done.length;
-        const progressPercentage = totalTasks > 0 ? (done.length / totalTasks) * 100 : 0;
-        progressBarFill.style.width = `${progressPercentage}%`;
         addTask(mainContainer, task.title, task.priority, task.deadline, task.status);
-        
     });
+
+    document.querySelector(".todo-text p").textContent = todo.length;
+    document.querySelector(".in-progress-text p").textContent = inProgress.length;
+    document.querySelector(".done-text p").textContent = done.length;
+
+    progressBarFill();
+}
+
+function progressBarFill() {
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter(task => task.status === "done").length;
+
+    const progressPercentage = totalTasks > 0
+        ? (completedTasks / totalTasks) * 100
+        : 0;
+
+    document.querySelector(".progress-bar-fill").style.width = `${progressPercentage}%`;
+    document.getElementById("progress-text").textContent =
+        `${completedTasks} из ${totalTasks}`;
 }
 
 function addTask(mainContainer,title, priority, deadline, status) {
@@ -86,6 +100,7 @@ function addTask(mainContainer,title, priority, deadline, status) {
     taskContent.appendChild(taskTitle);
     const taskDetails = document.createElement("div");
     taskDetails.classList.add("priority");
+    taskDetails.dataset.priority = priority;
     taskContent.appendChild(taskDetails);
     const imgPriority = document.createElement("img");
     const priorityText = document.createElement("p");
@@ -104,19 +119,115 @@ function addTask(mainContainer,title, priority, deadline, status) {
         imgPriority.alt = "low";
         priorityText.textContent = "Низкий";
     }
+
     taskDetails.appendChild(imgPriority);
     taskDetails.appendChild(priorityText);
-    taskContent.appendChild(taskDetails);
+
     const taskActions = document.createElement("div");
     taskActions.classList.add("task-footer");
     taskElement.appendChild(taskActions);
+
+    const menuDiv = document.createElement("div");
+    menuDiv.classList.add("menu-div");
+    taskActions.appendChild(menuDiv);
+
+    const menuButton = document.createElement("button");
+    menuButton.classList.add("menu-button");
+
+    const menuIcon = document.createElement("img");
+    menuIcon.src = "assets/menu.svg";
+    menuIcon.alt = "menu";
+    menuButton.appendChild(menuIcon);
+    menuDiv.appendChild(menuButton);
+
+    const dropdownMenu = document.createElement("div");
+    dropdownMenu.classList.add("dropdown-menu");
+    menuDiv.appendChild(dropdownMenu);
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Редактировать";
+    dropdownMenu.appendChild(editButton);
+    editButton.classList.add("edit-button");
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Удалить";
+    dropdownMenu.appendChild(deleteButton);
+    dropdownMenu.hidden = true;
+    deleteButton.classList.add("edit-button");
+
+    const calendarDiv = document.createElement("div");
+    calendarDiv.classList.add("calendar-div");
+    menuDiv.appendChild(calendarDiv);
+
     const imgCalendar = document.createElement("img");
     imgCalendar.src = "assets/calendar.svg";
     imgCalendar.alt = "calendar";
-    taskActions.appendChild(imgCalendar);
+    calendarDiv.appendChild(imgCalendar);
+
     const deadlineText = document.createElement("p");
     deadlineText.textContent = deadline;
-    taskActions.appendChild(deadlineText);
+    calendarDiv.appendChild(deadlineText);
+
+    menuButton.addEventListener("click", () => {
+        dropdownMenu.hidden = !dropdownMenu.hidden;
+    });
 }
+const modalOverlay = document.querySelector(".modal-overlay");
+const modalCloseButton = document.getElementById("modal-close-button");
+modalCloseButton.addEventListener("click", () => {
+    modalOverlay.style.display = "none";
+});
+
+const addTaskButton = document.getElementById("add-task-button");
+addTaskButton.addEventListener("click", () => {
+    modalOverlay.style.display = "flex";
+});
+
+const submitButton = document.getElementById("submit-button");
+submitButton.addEventListener("click", () => {
+    if(document.getElementById("task-title").value.trim() === "" || document.getElementById("task-deadline").value.trim() === "") {
+        alert("Пожалуйста, заполните все поля формы.");
+        return;
+    }
+    modalOverlay.style.display = "none";
+});
+
+const newTaskForm = document.getElementById("new-task-form");
+newTaskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addNewTask(
+        newTaskForm.elements["title"].value, 
+        newTaskForm.elements["priority"].value, 
+        newTaskForm.elements["deadline"].value
+    );
+});
+
+function addNewTask(title, priority, deadline) {
+    const newTask = {
+        id: idCounter++,
+        title: title,
+        priority: priority,
+        deadline: deadline,
+        status: "todo"
+    };
+    tasks.push(newTask);
+    renderSearchResults();
+}
+
+const searchInput = document.getElementById("search-input");
+searchInput.addEventListener("input", renderSearchResults);
+
+function renderSearchResults() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const filteredTasks = tasks.filter((task) => {
+        return task.title.toLowerCase().includes(searchTerm);
+    });
+    renderTasks(filteredTasks);
+}
+
+function menuButtonClickHandler(event) {
+
+}
+
 
 renderTasks();

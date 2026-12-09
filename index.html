@@ -52,7 +52,7 @@
                 </div>
                 <p id = "progress-text">5 из 10</p>
             </div>
-            
+        </div>
         
     </aside>
     <main class = "main-content">
@@ -63,8 +63,9 @@
                     <h1>Мои задачи</h1>
                     <p>Планируй, работай, достигай</p>
                 </div>
-                <input type = "text" placeholder = "Поиск задач..." class = "search-input">    
-                <button class = "add-task-button">
+                <input type = "text" placeholder = "Поиск задач..." class = "search-input" id = "search-input">   
+
+                <button class = "add-task-button" id="add-task-button">
                     <img src = "assets/plus-white.svg" alt = "plus" class = "plus-icon">
                     <p>Добавить задачу</p>
                 </button>
@@ -79,22 +80,7 @@
                     <h2>К выполнению</h2>
                     <div class="counter-task todo-text"><p>3</p></div>
                 </div>
-                <div id = "todo-card-container">
-                    <div class = "task-card">
-                        <img src = "assets/grip.svg" alt = "grip" class = "grip-icon">
-                        <div>
-                            <h3>Задача 1</h3>
-                            <div class = "priority">
-                                <img src = "assets/flag-high.svg" alt = "flag" class = "high-priority-icon">
-                                <p>Высокий</p>
-                            </div>
-                        </div>
-                        <div class = "task-footer">
-                            <img src = "assets/calendar.svg" alt = "calendar" class = "calendar-icon">
-                            <p>25 янв</p>
-                        </div>
-                    </div>
-                </div>
+                <div id = "todo-card-container"></div>
                 <button class = "add-task-button-card">
                         <img src = "assets/plus.svg" alt = "plus" class = "plus-icon">
                         <p>Добавить задачу</p>
@@ -106,23 +92,7 @@
                     <h2>В работе</h2>
                     <div class="counter-task in-progress-text"><p>3</p></div>
                 </div>
-                <div id = "in-progress-card-container">
-                    <div class = "task-card">
-                        <img src = "assets/grip.svg" alt = "grip" class = "grip-icon">
-                        <div>
-                            <h3>Задача 1</h3>
-                            <div class = "priority">
-                                <img src = "assets/flag-high.svg" alt = "flag" class = "high-priority-icon">
-                                <p>Высокий</p>
-                            </div>
-                        </div>
-                        <div class = "task-footer">
-                            <img src = "assets/calendar.svg" alt = "calendar" class = "calendar-icon">
-                            <p>25 янв</p>
-                        </div>
-                    </div>
-                    
-                </div>
+                <div id = "in-progress-card-container"></div>
                 <button class = "add-task-button-card">
                         <img src = "assets/plus.svg" alt = "plus" class = "plus-icon">
                         <p>Добавить задачу</p>
@@ -134,23 +104,7 @@
                     <h2>Выполнено</h2>
                     <div class="counter-task done-text"><p>3</p></div>
                 </div>
-                <div id = "done-card-container">
-                    <div class = "task-card">
-                        <img src = "assets/grip.svg" alt = "grip" class = "grip-icon">
-                        <div>
-                            <h3>Задача 1</h3>
-                            <div class = "priority">
-                                <img src = "assets/flag-high.svg" alt = "flag" class = "high-priority-icon">
-                                <p>Высокий</p>
-                            </div>
-                        </div>
-                        <div class = "task-footer">
-                            <img src = "assets/calendar.svg" alt = "calendar" class = "calendar-icon">
-                            <p>25 янв</p>
-                        </div>
-                    </div>
-                    
-                </div>
+                <div id = "done-card-container"></div>
                 <button class = "add-task-button-card">
                     <img src = "assets/plus.svg" alt = "plus" class = "plus-icon">
                     <p>Добавить задачу</p>
@@ -158,5 +112,33 @@
             </div>
         </div>
     </main>
+
+    <div class = "modal-overlay">
+        <div class = "modal">
+            <div class = "modal-header">
+                <h1>Новая задача</h1>
+                <button class = "close-button" id = "modal-close-button">
+                    <img src = "assets/close.svg" alt = "close" class = "close-icon">
+                </button>
+            </div>
+            <p>Заполните информацию о задаче</p>
+           
+            <form class = "new-task-form" id="new-task-form">
+                <label for="task-title">Название задачи</label>
+                <input type="text" id="task-title" name="title" required>
+                <label for="task-priority">Приоритет</label>
+                <select id="task-priority" name="priority" required>
+                    <option value="high">Высокий</option>
+                    <option value="medium">Средний</option>
+                    <option value="low">Низкий</option>
+                </select>
+                <label for="task-deadline">Срок выполнения</label>
+                <input type="date" id="task-deadline" name="deadline" required>
+                <button type="submit" class="submit-button" id = "submit-button">Добавить задачу</button>
+            </form>
+        </div>
+    </div>
+
+    
 </body>
 </html>
